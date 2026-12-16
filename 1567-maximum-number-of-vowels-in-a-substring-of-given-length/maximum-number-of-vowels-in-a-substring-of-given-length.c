@@ -1,21 +1,19 @@
-int isvowels(char c){
-    return c == 'a' ||c == 'e' ||c == 'i' ||c == 'o' ||c == 'u';
-}
 int maxVowels(char* s, int k) {
     int n = strlen(s);
+    char v[] = "aeiou";
     int vowel_count = 0;
     for(int i = 0; i<k; i++){
-        if(isvowels(s[i])){
+        if(strchr(v, s[i])){
             vowel_count++;
         }
     }
     int max_count = vowel_count;
     for(int i = k; i<n; i++){
         
-        if(isvowels(s[i])){
+        if(strchr(v, s[i])){
             vowel_count++;
         }
-        if(isvowels(s[i-k])){
+        if(strchr(v, s[i-k])){
             vowel_count--;
         }
         if(max_count < vowel_count){
