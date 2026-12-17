@@ -1,16 +1,12 @@
 void moveZeroes(int* nums, int numsSize) {
-    int nonzerocount = 0;
-    int j = 0;
-    for(int i = 0; i<numsSize; i++){
-        if(nums[i] == 0){
-            continue;
-        }else{
-            nums[j] = nums[i];
-            nonzerocount++;
-            j++;
+    int pos = 0;
+    for(int i = 0; i < numsSize; i++){
+        if(nums[i] != 0){
+            nums[pos] = nums[i];
+            pos++;
         }
     }
-    for(int i = nonzerocount; i<numsSize; i++){
+    for(int i = pos; i < numsSize; i++){
         nums[i] = 0;
     }
 }
