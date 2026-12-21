@@ -1,35 +1,36 @@
 #include <stdlib.h>
 #include <string.h>
 char* frequencySort(char* s) {
-    int f[128];
     int n = strlen(s);
-    for (int i = 0; i < 128; i++) {
+    int f[128];
+    for(int i = 0; i<128; i++){
         f[i] = 0;
     }
-    for (int i = 0; i < n; i++) {
+    for(int i = 0; i<n; i++){
         f[s[i]]++;
     }
+    char bucket[n+1][128];
+    int bucketcount[n+1];
+    for(int i = 0 ;i <= n; i++){
+        bucketcount[i] = 0;
+    }
+    for(int i = 0; i < 128; i++){
+        if(f[i] > 0){
+            bucket[f[i]][bucketcount[f[i]]] = (char)i;
+            bucketcount[f[i]]++;
+        }       
+    }
+    char *result = malloc((n+1) * sizeof(char));
     int pos = 0;
-    char* result = malloc((n + 1) * sizeof(char));
-    for (int k = 0; k < 128; k++) {
-        int idx = 0;
-        int occ = 0;
-
-        for (int i = 0; i < 128; i++) {
-            if (occ < f[i]) {
-                idx = i;
-                occ = f[i];
-            }
-        }
-        if (occ == 0) {
-            break;
-        }
-        for (int j = 0; j < occ; j++) {
-            result[pos] = (char)idx;
+    for(int i = n; i >= 1; i--){
+        for(int j = 0 ;j < bucketcount[i] ; j++){
+            for (int k = 0; k < i; k++) {
+            result[pos] = bucket[i][j];
             pos++;
         }
-        f[idx] = 0;
     }
-    result[pos] = '\0';
-    return result;
+}
+
+result[pos] = '\0';
+return result;
 }
