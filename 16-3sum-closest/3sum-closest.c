@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 int compare(const void* a, const void* b){
     int x = *(const int*)a;
     int y = *(const int*)b;
@@ -14,16 +16,18 @@ int threeSumClosest(int* nums, int numsSize, int target) {
         int l = i + 1;
         int r = numsSize - 1;
         while(l < r){
-            int sum = nums[i] + nums[l] + nums[r];
+            long long sum = (long long)nums[i] + nums[l] + nums[r];
+            
+            if(abs(sum - target) < abs(closest - target)){
+                closest = sum;
+            }
+
             if(sum < target){
                 l++;
             }else if(sum > target){
                 r--;
             }else{
                 return sum;
-            }
-            if(abs(sum - target) < abs(closest - target)){
-                closest = sum;
             }
         }
     }
