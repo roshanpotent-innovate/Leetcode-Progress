@@ -41,7 +41,7 @@ int** threeSum(int* nums, int numsSize, int* returnSize,
 
     qsort(nums, numsSize, sizeof(int), compare);
 
-    for (int i = 0; i < numsSize; i++) {
+    for (int i = 0; i < numsSize - 2; i++) {
         if (i > 0 && nums[i] == nums[i - 1]) {
             continue;
         }
@@ -49,7 +49,7 @@ int** threeSum(int* nums, int numsSize, int* returnSize,
         int r = numsSize - 1;
         while (l < r) {
             
-            int sum = nums[i] + nums[l] + nums[r];
+            long long sum = nums[i] + nums[l] + nums[r];
 
             if (sum == 0) {
                 if(*returnSize == capacity){
@@ -111,16 +111,16 @@ int** threeSum(int* nums, int numsSize, int* returnSize,
                 (*returnColumnSizes)[*returnSize] = 3;
                 (*returnSize)++;
                 
-                while(l < r && nums[l] == nums[l+1]){
+                int lv = nums[l];
+                int rv = nums[r];
+                while(l < r && nums[l] == lv){
                     l++;
                 }
-                while(l < r && nums[r] == nums[r-1]){
+                while(l < r && nums[r] == rv){
                     r--;
                 }
-                l++;
-                r--;
                 
-            } else if (nums[i] + nums[l] + nums[r] < 0) {
+            } else if (sum < 0) {
                 l++;
             } else {
                 r--;
