@@ -36,9 +36,14 @@ int** threeSum(int* nums, int numsSize, int* returnSize,
         free(result);
         free(*returnColumnSizes);
         *returnColumnSizes = NULL;
+        *returnSize = 0;
         return NULL;
     }
 
+    if(numsSize < 3){
+        return result;
+    }
+    
     qsort(nums, numsSize, sizeof(int), compare);
 
     for (int i = 0; i < numsSize - 2; i++) {
@@ -49,7 +54,7 @@ int** threeSum(int* nums, int numsSize, int* returnSize,
         int r = numsSize - 1;
         while (l < r) {
             
-            long long sum = nums[i] + nums[l] + nums[r];
+            long long sum = (long long)nums[i] + nums[l] + nums[r];
 
             if (sum == 0) {
                 if(*returnSize == capacity){
